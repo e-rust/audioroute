@@ -1,0 +1,23 @@
+[workspace]
+resolver = "3"
+# O motor de áudio. O app (a tela, no Aylis) é o projeto `audioroute.aylisproj`, com o código
+# em `rust/`: um workspace próprio, porque o Aylis entra pela junção `.aylis/sdk`.
+members = ["crates/core", "crates/wasapi", "crates/control", "crates/net", "crates/virtual", "crates/cli"]
+exclude = ["rust", ".aylis"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+audioroute-core = { path = "crates/core" }
+audioroute-wasapi = { path = "crates/wasapi" }
+audioroute-control = { path = "crates/control" }
+audioroute-net = { path = "crates/net" }
+audioroute-virtual = { path = "crates/virtual" }
+
+[profile.release]
+# Áudio: otimização máxima e sem checagens de overflow no caminho quente.
+opt-level = 3
+lto = "thin"
+codegen-units = 1

@@ -1,0 +1,44 @@
+{
+  "aylis_project": 1,
+  "name": "audioroute",
+  "language": "rust",
+  "main_form": "frmMain",
+  "forms": [
+    {
+      "name": "frmMain",
+      "file": "forms/main.json",
+      "auto_create": true
+    }
+  ],
+  "theme": "dark",
+  "colors": {
+    "input": "#4FC3F7",
+    "output": "#81C784",
+    "loopback": "#BA8EE0",
+    "windows": "#F59E0B",
+    "virtual": "#F472B6",
+    "offline": "#6B7280"
+  },
+  "locale": "pt-BR",
+  "output": {
+    "dir": "release",
+    "name": "audioroute"
+  },
+  "publish": {
+    "app_name": "audioroute",
+    "version": "0.2.0",
+    "icon": "assets/images/icon.png",
+    "publisher": "e-delphi"
+  },
+  "render": {
+    "windows": "d2d",
+    "linux": "auto",
+    "macos": "auto",
+    "android": "auto",
+    "ios": "cpu"
+  },
+  "single_instance": "user",
+  "platforms": [
+    "windows"
+  ]
+}

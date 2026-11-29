@@ -1,0 +1,377 @@
+{
+  "revisions": {
+    "frmMain.btnAddPair_click": 1,
+    "frmMain.btnAuto_click": 1,
+    "frmMain.btnConnect_click": 1,
+    "frmMain.btnFirewallAllow_click": 1,
+    "frmMain.btnFirewallCheck_click": 1,
+    "frmMain.btnLoopbacks_change": 1,
+    "frmMain.btnMute_change": 1,
+    "frmMain.btnPartSwitchRole_click": 1,
+    "frmMain.btnRefresh_click": 1,
+    "frmMain.btnRemoveCable_click": 1,
+    "frmMain.btnRemovePair_click": 1,
+    "frmMain.btnSwitchRole_click": 1,
+    "frmMain.btnSyncApply_click": 1,
+    "frmMain.btnSyncClose_click": 1,
+    "frmMain.btnSyncStart_click": 1,
+    "frmMain.btnSyncStop_click": 1,
+    "frmMain.btnSync_click": 1,
+    "frmMain.btnZeroDb_click": 1,
+    "frmMain.cardController_click": 1,
+    "frmMain.cardParticipant_click": 1,
+    "frmMain.cbPeriod_change": 1,
+    "frmMain.edAddress_key_down": 1,
+    "frmMain.edPairName_exit": 1,
+    "frmMain.frmMain_close_query": 2,
+    "frmMain.frmMain_show": 1,
+    "frmMain.lstDevices_bind": 1,
+    "frmMain.miOpen_click": 1,
+    "frmMain.miQuit_click": 1,
+    "frmMain.mmDescription_exit": 1,
+    "frmMain.nbDelay_change": 1,
+    "frmMain.ngRoutes_cable_click": 1,
+    "frmMain.ngRoutes_cable_delete": 1,
+    "frmMain.ngRoutes_connect": 1,
+    "frmMain.ngRoutes_node_click": 1,
+    "frmMain.ngRoutes_node_moved": 1,
+    "frmMain.ngRoutes_pane_click": 1,
+    "frmMain.segMode_change": 1,
+    "frmMain.tbDelay_change": 1,
+    "frmMain.tbGain_change": 1,
+    "frmMain.trayMain_click": 1
+  },
+  "languages": {
+    "rust": {
+      "bindings": {
+        "frmMain/btnAddPair.on_click": "btnAddPair_click",
+        "frmMain/btnAuto.on_click": "btnAuto_click",
+        "frmMain/btnConnect.on_click": "btnConnect_click",
+        "frmMain/btnFirewallAllow.on_click": "btnFirewallAllow_click",
+        "frmMain/btnFirewallCheck.on_click": "btnFirewallCheck_click",
+        "frmMain/btnLoopbacks.on_change": "btnLoopbacks_change",
+        "frmMain/btnMute.on_change": "btnMute_change",
+        "frmMain/btnPartSwitchRole.on_click": "btnPartSwitchRole_click",
+        "frmMain/btnRefresh.on_click": "btnRefresh_click",
+        "frmMain/btnRemoveCable.on_click": "btnRemoveCable_click",
+        "frmMain/btnRemovePair.on_click": "btnRemovePair_click",
+        "frmMain/btnSwitchRole.on_click": "btnSwitchRole_click",
+        "frmMain/btnSync.on_click": "btnSync_click",
+        "frmMain/btnSyncApply.on_click": "btnSyncApply_click",
+        "frmMain/btnSyncClose.on_click": "btnSyncClose_click",
+        "frmMain/btnSyncStart.on_click": "btnSyncStart_click",
+        "frmMain/btnSyncStop.on_click": "btnSyncStop_click",
+        "frmMain/btnZeroDb.on_click": "btnZeroDb_click",
+        "frmMain/cardController.on_click": "cardController_click",
+        "frmMain/cardParticipant.on_click": "cardParticipant_click",
+        "frmMain/cbPeriod.on_change": "cbPeriod_change",
+        "frmMain/edAddress.on_key_down": "edAddress_key_down",
+        "frmMain/edPairName.on_exit": "edPairName_exit",
+        "frmMain/frmMain.on_close_query": "frmMain_close_query",
+        "frmMain/frmMain.on_show": "frmMain_show",
+        "frmMain/lstDevices.on_bind": "lstDevices_bind",
+        "frmMain/miOpen.on_click": "miOpen_click",
+        "frmMain/miQuit.on_click": "miQuit_click",
+        "frmMain/mmDescription.on_exit": "mmDescription_exit",
+        "frmMain/nbDelay.on_change": "nbDelay_change",
+        "frmMain/ngRoutes.on_cable_click": "ngRoutes_cable_click",
+        "frmMain/ngRoutes.on_cable_delete": "ngRoutes_cable_delete",
+        "frmMain/ngRoutes.on_connect": "ngRoutes_connect",
+        "frmMain/ngRoutes.on_node_click": "ngRoutes_node_click",
+        "frmMain/ngRoutes.on_node_moved": "ngRoutes_node_moved",
+        "frmMain/ngRoutes.on_pane_click": "ngRoutes_pane_click",
+        "frmMain/segMode.on_change": "segMode_change",
+        "frmMain/tbDelay.on_change": "tbDelay_change",
+        "frmMain/tbGain.on_change": "tbGain_change",
+        "frmMain/trayMain.on_click": "trayMain_click"
+      },
+      "handlers": {
+        "frmMain.btnAddPair_click": {
+          "hash": "v2:1387d0c175fa99d4",
+          "seen": 1
+        },
+        "frmMain.btnAuto_click": {
+          "hash": "v2:a654bec6387bcd8c",
+          "seen": 1
+        },
+        "frmMain.btnConnect_click": {
+          "hash": "v2:3660cb2c636c00cd",
+          "seen": 1
+        },
+        "frmMain.btnFirewallAllow_click": {
+          "hash": "v2:3433bc809ef1dd74",
+          "seen": 1
+        },
+        "frmMain.btnFirewallCheck_click": {
+          "hash": "v2:85845a30f4acbff8",
+          "seen": 1
+        },
+        "frmMain.btnLoopbacks_change": {
+          "hash": "v2:06bd770deddbce2b",
+          "seen": 1
+        },
+        "frmMain.btnMute_change": {
+          "hash": "v2:89401bc03caeebfc",
+          "seen": 1
+        },
+        "frmMain.btnPartSwitchRole_click": {
+          "hash": "v2:49d8c69cfcd9512a",
+          "seen": 1
+        },
+        "frmMain.btnRefresh_click": {
+          "hash": "v2:892289007d6e7714",
+          "seen": 1
+        },
+        "frmMain.btnRemoveCable_click": {
+          "hash": "v2:8e7bd9204585c53f",
+          "seen": 1
+        },
+        "frmMain.btnRemovePair_click": {
+          "hash": "v2:284b57ead72aaa18",
+          "seen": 1
+        },
+        "frmMain.btnSwitchRole_click": {
+          "hash": "v2:877c7278652546c1",
+          "seen": 1
+        },
+        "frmMain.btnSyncApply_click": {
+          "hash": "v2:da8c5609801e91a7",
+          "seen": 1
+        },
+        "frmMain.btnSyncClose_click": {
+          "hash": "v2:5fd647cbd415039f",
+          "seen": 1
+        },
+        "frmMain.btnSyncStart_click": {
+          "hash": "v2:e0021aa45e637b33",
+          "seen": 1
+        },
+        "frmMain.btnSyncStop_click": {
+          "hash": "v2:c7cae2de966b17bf",
+          "seen": 1
+        },
+        "frmMain.btnSync_click": {
+          "hash": "v2:4a06225af3b95a95",
+          "seen": 1
+        },
+        "frmMain.btnZeroDb_click": {
+          "hash": "v2:ddf86cee5c1d789a",
+          "seen": 1
+        },
+        "frmMain.cardController_click": {
+          "hash": "v2:52f2bfcc750e0f3d",
+          "seen": 1
+        },
+        "frmMain.cardParticipant_click": {
+          "hash": "v2:09afc2f4bc18d006",
+          "seen": 1
+        },
+        "frmMain.cbPeriod_change": {
+          "hash": "v2:81a74ec646bee6f6",
+          "seen": 1
+        },
+        "frmMain.edAddress_key_down": {
+          "hash": "v2:cedf04635cf5ac97",
+          "seen": 1
+        },
+        "frmMain.edPairName_exit": {
+          "hash": "v2:47c248748e8e1a3e",
+          "seen": 1
+        },
+        "frmMain.frmMain_close_query": {
+          "hash": "v2:d16fdb9eebdcce55",
+          "seen": 2
+        },
+        "frmMain.frmMain_show": {
+          "hash": "v2:f078c954519ddfb0",
+          "seen": 1
+        },
+        "frmMain.lstDevices_bind": {
+          "hash": "v2:2ad585aa645af237",
+          "seen": 1
+        },
+        "frmMain.miOpen_click": {
+          "hash": "v2:3171cc4577c33b43",
+          "seen": 1
+        },
+        "frmMain.miQuit_click": {
+          "hash": "v2:76ebe6b6ef166db2",
+          "seen": 1
+        },
+        "frmMain.mmDescription_exit": {
+          "hash": "v2:8ad6c4f136841f42",
+          "seen": 1
+        },
+        "frmMain.nbDelay_change": {
+          "hash": "v2:bc116dd27af2c561",
+          "seen": 1
+        },
+        "frmMain.ngRoutes_cable_click": {
+          "hash": "v2:60144277af5b01ce",
+          "seen": 1
+        },
+        "frmMain.ngRoutes_cable_delete": {
+          "hash": "v2:a1a1b22cb8e78eab",
+          "seen": 1
+        },
+        "frmMain.ngRoutes_connect": {
+          "hash": "v2:9e934218bf4c77ee",
+          "seen": 1
+        },
+        "frmMain.ngRoutes_node_click": {
+          "hash": "v2:9f6194c0d832ece3",
+          "seen": 1
+        },
+        "frmMain.ngRoutes_node_moved": {
+          "hash": "v2:00304cf232b0e62a",
+          "seen": 1
+        },
+        "frmMain.ngRoutes_pane_click": {
+          "hash": "v2:bd97afadfb49f84b",
+          "seen": 1
+        },
+        "frmMain.segMode_change": {
+          "hash": "v2:ccd4685b7a1eaf0d",
+          "seen": 1
+        },
+        "frmMain.tbDelay_change": {
+          "hash": "v2:bc116dd27af2c561",
+          "seen": 1
+        },
+        "frmMain.tbGain_change": {
+          "hash": "v2:d99dc76c7cd468a6",
+          "seen": 1
+        },
+        "frmMain.trayMain_click": {
+          "hash": "v2:3171cc4577c33b43",
+          "seen": 1
+        }
+      }
+    }
+  },
+  "components": [
+    "btnAddPair",
+    "btnAuto",
+    "btnConnect",
+    "btnFirewallAllow",
+    "btnFirewallCheck",
+    "btnLoopbacks",
+    "btnMute",
+    "btnPartSwitchRole",
+    "btnRefresh",
+    "btnRemoveCable",
+    "btnRemovePair",
+    "btnSwitchRole",
+    "btnSync",
+    "btnSyncApply",
+    "btnSyncClose",
+    "btnSyncStart",
+    "btnSyncStop",
+    "btnZeroDb",
+    "cardController",
+    "cardParticipant",
+    "cbPeriod",
+    "cbSyncMic",
+    "divCable",
+    "dlgNewPair",
+    "dlgRemovePair",
+    "dlgSwitchRole",
+    "edAddress",
+    "edPairName",
+    "frmMain",
+    "icnController",
+    "icnFirewall",
+    "icnParticipant",
+    "icnSection",
+    "lbSyncOutputs",
+    "lblAddressCaption",
+    "lblAddressHint",
+    "lblCableBuffer",
+    "lblCableDrift",
+    "lblCableHeader",
+    "lblCableHint",
+    "lblCableLatency",
+    "lblCablePath",
+    "lblCableState",
+    "lblControllerBusy",
+    "lblControllerText",
+    "lblControllerTitle",
+    "lblDelayCaption",
+    "lblDelayHint",
+    "lblDescCaption",
+    "lblDevId",
+    "lblDevMeta",
+    "lblDevName",
+    "lblDeviceDefault",
+    "lblDeviceHeader",
+    "lblDeviceName",
+    "lblFirewall",
+    "lblGainCaption",
+    "lblGainValue",
+    "lblModeCaption",
+    "lblModeHint",
+    "lblNetError",
+    "lblNetwork",
+    "lblPairHint",
+    "lblPairTitle",
+    "lblPartNote",
+    "lblPartStatus",
+    "lblPartTitle",
+    "lblParticipantNote",
+    "lblParticipantText",
+    "lblParticipantTitle",
+    "lblPeriodCaption",
+    "lblPeriodHint",
+    "lblRolesError",
+    "lblRolesSubtitle",
+    "lblRolesTitle",
+    "lblRunning",
+    "lblSection",
+    "lblSyncHeader",
+    "lblSyncIntro",
+    "lblSyncMicCaption",
+    "lblSyncOutputsCaption",
+    "lblSyncOutputsHint",
+    "lblSyncStatus",
+    "lblToolbarRole",
+    "lblToolbarTitle",
+    "lmDevice",
+    "lstDevices",
+    "lvSyncResults",
+    "miOpen",
+    "miQuit",
+    "mmDescription",
+    "nbDelay",
+    "ngRoutes",
+    "pbSync",
+    "pmTray",
+    "pnlAddress",
+    "pnlController",
+    "pnlDelay",
+    "pnlDeviceRow",
+    "pnlFirewall",
+    "pnlGainButtons",
+    "pnlGainCaption",
+    "pnlMode",
+    "pnlPair",
+    "pnlPartHeader",
+    "pnlParticipant",
+    "pnlPeriod",
+    "pnlRoleCards",
+    "pnlRoles",
+    "pnlRolesBox",
+    "pnlSectionRow",
+    "pnlSide",
+    "pnlSyncApply",
+    "pnlSyncButtons",
+    "pnlToolbar",
+    "sbMessage",
+    "sbxCable",
+    "sbxDevice",
+    "sbxSync",
+    "segMode",
+    "tbDelay",
+    "tbGain",
+    "trayMain"
+  ]
+}
