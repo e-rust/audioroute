@@ -510,15 +510,21 @@ impl FrmMain {
         if ms == d.delay_ms {
             return;
         }
-        match backend::set_delay(&d.id, ms) {
-            Ok(()) => {
-                if let Some(dev) = self.data.devices.iter_mut().find(|x| x.id == d.id) {
-                    dev.delay_ms = ms;
-                }
-                self.render_graph(ui);
-            }
-            Err(e) => self.message(ui, e),
+        // A tela muda já; o motor, numa thread (recriar os cabos a cada passo do arraste
+        // travava o controle). Se o valor não entrar, a recarga mostra o que valeu.
+        if let Some(dev) = self.data.devices.iter_mut().find(|x| x.id == d.id) {
+            dev.delay_ms = ms;
         }
+        self.render_graph(ui);
+        let poster = ui.poster();
+        backend::set_delay_later(&d.id, ms, move |e| {
+            poster.post(move |ui| {
+                crate::generated::main::with_main(ui, move |frm, ui| {
+                    frm.message(ui, e);
+                    frm.reload(ui);
+                })
+            })
+        });
     }
 
     pub(crate) fn device_description(&mut self, ui: &mut Ui) {

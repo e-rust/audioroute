@@ -8,6 +8,7 @@
 
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{LazyLock, Mutex, MutexGuard};
 
 use audioroute_control::{Device, Route, RouteStats, Service};
@@ -201,6 +202,40 @@ pub fn set_mute(from: &str, to: &str, mute: bool) -> Result<(), String> {
 
 pub fn set_delay(id: &str, ms: u32) -> Result<(), String> {
     lock().service()?.set_delay(id, ms).map_err(|e| e.to_string())
+}
+
+/// O atraso que ainda vai ser aplicado: arrastar o controle manda um valor por passo, e só o
+/// último importa.
+static PENDING_DELAY: Mutex<Option<(String, u32)>> = Mutex::new(None);
+static DELAY_WORKER: AtomicBool = AtomicBool::new(false);
+
+/// Aplica o atraso numa thread, sem segurar a tela: mudar o atraso recria os cabos do
+/// dispositivo e grava a config. Enquanto um valor é aplicado, os que chegam se substituem, e
+/// a thread aplica o mais novo em seguida. `failed` recebe o erro de um valor que não entrou.
+pub fn set_delay_later(id: &str, ms: u32, failed: impl Fn(String) + Send + 'static) {
+    *PENDING_DELAY.lock().unwrap_or_else(|e| e.into_inner()) = Some((id.to_string(), ms));
+    if DELAY_WORKER.swap(true, Ordering::AcqRel) {
+        return; // a thread que já roda pega este valor
+    }
+    std::thread::spawn(move || loop {
+        let next = PENDING_DELAY.lock().unwrap_or_else(|e| e.into_inner()).take();
+        match next {
+            Some((id, ms)) => {
+                if let Err(e) = set_delay(&id, ms) {
+                    failed(e);
+                }
+            }
+            None => {
+                DELAY_WORKER.store(false, Ordering::Release);
+                // Um valor que chegou entre o `take` e o `store` ficaria parado: volta se
+                // ninguém mais pegou a vez.
+                let waiting = PENDING_DELAY.lock().unwrap_or_else(|e| e.into_inner()).is_some();
+                if !waiting || DELAY_WORKER.swap(true, Ordering::AcqRel) {
+                    break;
+                }
+            }
+        }
+    });
 }
 
 pub fn set_description(id: &str, text: &str) -> Result<(), String> {
