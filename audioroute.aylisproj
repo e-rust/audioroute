@@ -28,7 +28,7 @@
     "app_name": "audioroute",
     "version": "0.2.0",
     "icon": "assets/images/icon.png",
-    "publisher": "e-delphi"
+    "publisher": "e-rust"
   },
   "render": {
     "windows": "d2d",

@@ -31,7 +31,7 @@ entre computadores da mesma rede.
 
 ## Uso
 
-1. Baixe o `audioroute.exe` em **Releases** e abra.
+1. Baixe o `audioroute.exe` em [**Releases**](https://github.com/e-rust/audioroute/releases/latest) e abra.
 2. Escolha **Controlador principal**.
 3. Arraste do conector à direita de uma entrada 🎤 até o conector à esquerda de uma saída 🔊.
 4. Clique num cabo para ajustar o volume, ou num dispositivo para escolher modo, período e atraso.
