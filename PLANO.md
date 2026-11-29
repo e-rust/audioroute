@@ -3,7 +3,7 @@
 Roteador de áudio com **latência de estúdio**: cada computador (e futuramente Android) roda o app
 como um **nó**, compartilhando seus microfones e alto-falantes. Qualquer entrada pode ser ligada a
 qualquer saída, num canvas com cabos virtuais, com mixagem, ganho, mute, atraso e compensação de
-drift. Compilar: `build.bat` → `release\audioroute.exe`.
+drift. Compilar: na IDE do Aylis, ou `aylis-tool build audioroute.aylisproj --release` → `release\audioroute.exe`.
 
 ## Histórico das decisões
 
@@ -25,7 +25,7 @@ drift. Compilar: `build.bat` → `release\audioroute.exe`.
 
 | Tema | Decisão |
 |---|---|
-| Linguagem | Rust (workspace Cargo); interface em HTML, CSS e JS puros (sem build) num WebView2 com janela Win32 feita à mão (sem Tauri, como no NoOBS): interface embutida no exe, ponte por `postMessage`, ícone na bandeja |
+| Linguagem | Rust (workspace Cargo para o motor); interface no **Aylis** (nov/2026): projeto `audioroute.aylisproj`, tela desenhada na IDE (`forms/main.json`, sem componentes criados em execução), canvas pelo `NodeGraph`, bandeja pelo `TrayIcon`, código em `rust/`. Antes: Tauri, depois WebView2 com janela Win32 feita à mão |
 | Áudio | WASAPI direta pelo crate oficial `windows`: exclusive, shared de baixa latência (IAudioClient3) e shared convertido (loopback) |
 | Formato interno | f32 intercalado, 48 kHz, estéreo |
 | Tempo real | Thread de áudio sem lock, sem alocação e sem liberação de memória: comandos por filas lock-free (`rtrb`), lixo devolvido à thread de controle |
@@ -42,8 +42,8 @@ crates/wasapi    backend Windows: enumeração, streams, medidor do sistema, son
 crates/control   fachada usada pela interface
 crates/net       rede: descoberta, controle TCP, áudio UDP; NetBackend junta local + remoto
 crates/cli       audioroute-cli --list / --probe / --measure / config.json
-app/ui           interface: HTML, CSS e JS puros, embutidos no exe
-app/host         janela Win32 + WebView2, bandeja, ponte JSON (exe audioroute)
+forms/           a tela (Aylis): escolha do papel, canvas, painéis, participante
+rust/            o app (Aylis): handlers, controlador, participante, monitor, backend (exe audioroute)
 release/         audioroute.exe (app final, sem instalador)
 driver/          alto-falante e microfone virtuais (WDK, C++); plano em driver/README.md
 ```

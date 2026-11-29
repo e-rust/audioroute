@@ -1,0 +1,1092 @@
+{
+  "aylis": 1,
+  "root": {
+    "class": "Form",
+    "name": "frmMain",
+    "caption": "audioroute",
+    "position": "screen_center",
+    "on_show": "frmMain_show",
+    "on_close_query": "frmMain_close_query",
+    "width": 1280,
+    "height": 800,
+    "min_width": 800,
+    "min_height": 500,
+    "children": [
+      {
+        "class": "TrayIcon",
+        "name": "trayMain",
+        "icons": "assets/images/icon.png",
+        "hint": "audioroute",
+        "popup_menu": "pmTray",
+        "on_click": "trayMain_click"
+      },
+      {
+        "class": "PopupMenu",
+        "name": "pmTray",
+        "children": [
+          {
+            "class": "MenuItem",
+            "name": "miOpen",
+            "text": "Abrir o audioroute",
+            "on_click": "miOpen_click"
+          },
+          {
+            "class": "MenuItem",
+            "name": "miQuit",
+            "text": "Sair",
+            "danger": true,
+            "on_click": "miQuit_click"
+          }
+        ]
+      },
+      {
+        "class": "MessageDialog",
+        "name": "dlgSwitchRole",
+        "title": "Trocar de papel?",
+        "text": "Todo o áudio do audioroute será desligado. Os cabos ficam salvos e voltam quando você escolher o papel de novo.",
+        "kind": "confirmation",
+        "buttons": "yes,no"
+      },
+      {
+        "class": "MessageDialog",
+        "name": "dlgNewPair",
+        "title": "Novo par virtual",
+        "text": "Cria um alto-falante e um microfone virtuais. Os programas veem os dois com este nome, por exemplo \"Discord (audioroute)\".",
+        "kind": "information",
+        "icon": "plus",
+        "buttons": "ok,cancel",
+        "input": true,
+        "required": true
+      },
+      {
+        "class": "MessageDialog",
+        "name": "dlgRemovePair",
+        "title": "Remover par virtual?",
+        "text": "O alto-falante e o microfone deste par somem do Windows e os cabos ligados a eles param.",
+        "kind": "warning",
+        "buttons": "yes,no"
+      },
+      {
+        "class": "Panel",
+        "name": "pnlFirewall",
+        "fill": "surface_2",
+        "height": 56,
+        "align": "bottom",
+        "padding": [16, 10],
+        "visible": false,
+        "gap": 8,
+        "children": [
+          {
+            "class": "Icon",
+            "name": "icnFirewall",
+            "icon": "warning",
+            "color": "warning",
+            "width": 24,
+            "align": "left",
+            "margins": [0, 6, 8, 6]
+          },
+          {
+            "class": "Button",
+            "name": "btnFirewallCheck",
+            "text": "Verificar de novo",
+            "style": "outline",
+            "width": 150,
+            "align": "right",
+            "on_click": "btnFirewallCheck_click"
+          },
+          {
+            "class": "Button",
+            "name": "btnFirewallAllow",
+            "text": "Liberar no firewall",
+            "width": 170,
+            "align": "right",
+            "on_click": "btnFirewallAllow_click"
+          },
+          {
+            "class": "Label",
+            "name": "lblFirewall",
+            "wrap": true,
+            "v_align": "center",
+            "align": "client"
+          }
+        ]
+      },
+      {
+        "class": "Layout",
+        "name": "pnlRoles",
+        "align": "client",
+        "children": [
+          {
+            "class": "Layout",
+            "name": "pnlRolesBox",
+            "width": 760,
+            "height": 430,
+            "align": "center",
+            "children": [
+              {
+                "class": "Label",
+                "name": "lblRolesTitle",
+                "text": "audioroute",
+                "bold": true,
+                "font_size": 34,
+                "h_align": "center",
+                "height": 56,
+                "align": "top"
+              },
+              {
+                "class": "Label",
+                "name": "lblRolesSubtitle",
+                "text": "Como este computador vai participar?",
+                "color": "text_muted",
+                "font_size": 16,
+                "h_align": "center",
+                "height": 32,
+                "align": "top"
+              },
+              {
+                "class": "Layout",
+                "name": "pnlRoleCards",
+                "height": 240,
+                "align": "top",
+                "margins": [0, 24, 0, 0],
+                "children": [
+                  {
+                    "class": "Card",
+                    "name": "cardController",
+                    "interactive": true,
+                    "cursor": "pointer",
+                    "width": 368,
+                    "align": "left",
+                    "padding": 24,
+                    "on_click": "cardController_click",
+                    "children": [
+                      {
+                        "class": "Icon",
+                        "name": "icnController",
+                        "icon": "sliders",
+                        "color": "primary",
+                        "height": 40,
+                        "align": "top",
+                        "margins": [0, 0, 280, 12]
+                      },
+                      {
+                        "class": "Label",
+                        "name": "lblControllerTitle",
+                        "text": "Controlador principal",
+                        "bold": true,
+                        "font_size": 18,
+                        "height": 32,
+                        "align": "top"
+                      },
+                      {
+                        "class": "Label",
+                        "name": "lblControllerText",
+                        "text": "Monta as rotas entre os microfones e alto-falantes. Na rede, controla os outros computadores.",
+                        "color": "text_muted",
+                        "wrap": true,
+                        "height": 64,
+                        "align": "top"
+                      },
+                      {
+                        "class": "Label",
+                        "name": "lblControllerBusy",
+                        "text": "Abrindo dispositivos…",
+                        "color": "primary",
+                        "height": 24,
+                        "align": "top",
+                        "visible": false
+                      }
+                    ]
+                  },
+                  {
+                    "class": "Card",
+                    "name": "cardParticipant",
+                    "interactive": true,
+                    "cursor": "pointer",
+                    "width": 368,
+                    "align": "right",
+                    "padding": 24,
+                    "on_click": "cardParticipant_click",
+                    "children": [
+                      {
+                        "class": "Icon",
+                        "name": "icnParticipant",
+                        "icon": "link",
+                        "color": "primary",
+                        "height": 40,
+                        "align": "top",
+                        "margins": [0, 0, 280, 12]
+                      },
+                      {
+                        "class": "Label",
+                        "name": "lblParticipantTitle",
+                        "text": "Participante",
+                        "bold": true,
+                        "font_size": 18,
+                        "height": 32,
+                        "align": "top"
+                      },
+                      {
+                        "class": "Label",
+                        "name": "lblParticipantText",
+                        "text": "Compartilha os dispositivos deste computador com o controlador principal da rede.",
+                        "color": "text_muted",
+                        "wrap": true,
+                        "height": 64,
+                        "align": "top"
+                      },
+                      {
+                        "class": "Label",
+                        "name": "lblParticipantNote",
+                        "text": "Procura o controlador na rede local e conecta sozinho",
+                        "color": "text_muted",
+                        "font_italic": true,
+                        "wrap": true,
+                        "height": 40,
+                        "align": "top"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "class": "Label",
+                "name": "lblRolesError",
+                "color": "danger",
+                "wrap": true,
+                "h_align": "center",
+                "height": 48,
+                "align": "top",
+                "margins": [0, 16, 0, 0]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "class": "Layout",
+        "name": "pnlController",
+        "align": "client",
+        "visible": false,
+        "children": [
+          {
+            "class": "Panel",
+            "name": "pnlToolbar",
+            "fill": "surface",
+            "height": 52,
+            "align": "top",
+            "padding": [16, 8],
+            "gap": 8,
+            "children": [
+              {
+                "class": "Label",
+                "name": "lblToolbarTitle",
+                "text": "audioroute",
+                "bold": true,
+                "font_size": 16,
+                "width": 104,
+                "align": "left"
+              },
+              {
+                "class": "Label",
+                "name": "lblToolbarRole",
+                "text": "Controlador principal",
+                "color": "text_muted",
+                "width": 150,
+                "align": "left"
+              },
+              {
+                "class": "Button",
+                "name": "btnSwitchRole",
+                "text": "Trocar papel",
+                "icon": "swap",
+                "style": "outline",
+                "hint": "Voltar para a tela inicial",
+                "width": 140,
+                "align": "right",
+                "on_click": "btnSwitchRole_click"
+              },
+              {
+                "class": "Button",
+                "name": "btnRefresh",
+                "text": "Atualizar dispositivos",
+                "icon": "refresh",
+                "style": "outline",
+                "width": 196,
+                "align": "right",
+                "on_click": "btnRefresh_click"
+              },
+              {
+                "class": "Button",
+                "name": "btnLoopbacks",
+                "text": "Loopbacks",
+                "icon": "repeat",
+                "style": "outline",
+                "checkable": true,
+                "checked": true,
+                "hint": "Mostra ou esconde os loopbacks sem cabo (o que toca em cada saída)",
+                "width": 124,
+                "align": "right",
+                "on_change": "btnLoopbacks_change"
+              },
+              {
+                "class": "Button",
+                "name": "btnSync",
+                "text": "Sincronizar",
+                "icon": "mic",
+                "style": "outline",
+                "hint": "Mede o atraso de cada saída com um microfone e acerta os atrasos para todas tocarem juntas",
+                "width": 132,
+                "align": "right",
+                "on_click": "btnSync_click"
+              },
+              {
+                "class": "Button",
+                "name": "btnAddPair",
+                "text": "Par virtual",
+                "icon": "plus",
+                "style": "outline",
+                "hint": "Cria um alto-falante e um microfone virtuais com o nome que você escolher",
+                "width": 132,
+                "align": "right",
+                "visible": false,
+                "on_click": "btnAddPair_click"
+              },
+              {
+                "class": "Label",
+                "name": "lblNetwork",
+                "color": "text_muted",
+                "trimming": "character",
+                "margins": [16, 0, 0, 0],
+                "align": "client"
+              }
+            ]
+          },
+          {
+            "class": "Panel",
+            "name": "pnlSide",
+            "fill": "surface",
+            "width": 340,
+            "align": "right",
+            "visible": false,
+            "children": [
+              {
+                "class": "ScrollBox",
+                "name": "sbxCable",
+                "align": "client",
+                "padding": 16,
+                "visible": false,
+                "children": [
+                  {
+                    "class": "Label",
+                    "name": "lblCableHeader",
+                    "text": "Cabo",
+                    "bold": true,
+                    "font_size": 18,
+                    "height": 32,
+                    "align": "top"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblCablePath",
+                    "color": "text_muted",
+                    "wrap": true,
+                    "height": 44,
+                    "align": "top"
+                  },
+                  {
+                    "class": "Layout",
+                    "name": "pnlGainCaption",
+                    "height": 24,
+                    "align": "top",
+                    "margins": [0, 12, 0, 0],
+                    "children": [
+                      {
+                        "class": "Label",
+                        "name": "lblGainValue",
+                        "bold": true,
+                        "h_align": "trailing",
+                        "width": 90,
+                        "align": "right"
+                      },
+                      {
+                        "class": "Label",
+                        "name": "lblGainCaption",
+                        "text": "Volume",
+                        "align": "client"
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TrackBar",
+                    "name": "tbGain",
+                    "min": -40,
+                    "max": 12,
+                    "frequency": 0.5,
+                    "height": 32,
+                    "align": "top",
+                    "on_change": "tbGain_change"
+                  },
+                  {
+                    "class": "Layout",
+                    "name": "pnlGainButtons",
+                    "height": 36,
+                    "align": "top",
+                    "gap": 8,
+                    "children": [
+                      {
+                        "class": "Button",
+                        "name": "btnZeroDb",
+                        "text": "0 dB",
+                        "style": "outline",
+                        "width": 90,
+                        "align": "left",
+                        "on_click": "btnZeroDb_click"
+                      },
+                      {
+                        "class": "Button",
+                        "name": "btnMute",
+                        "text": "Mutar",
+                        "icon": "volume-off",
+                        "style": "outline",
+                        "checkable": true,
+                        "width": 130,
+                        "align": "left",
+                        "on_change": "btnMute_change"
+                      }
+                    ]
+                  },
+                  {
+                    "class": "Divider",
+                    "name": "divCable",
+                    "height": 25,
+                    "align": "top"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblCableState",
+                    "wrap": true,
+                    "height": 40,
+                    "align": "top"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblCableLatency",
+                    "hint": "Estimativa: driver de entrada + buffer do cabo + driver de saída",
+                    "height": 24,
+                    "align": "top"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblCableBuffer",
+                    "height": 24,
+                    "align": "top"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblCableDrift",
+                    "height": 24,
+                    "align": "top"
+                  },
+                  {
+                    "class": "Button",
+                    "name": "btnRemoveCable",
+                    "text": "Remover cabo",
+                    "icon": "trash",
+                    "style": "danger",
+                    "height": 36,
+                    "align": "top",
+                    "margins": [0, 16, 0, 0],
+                    "on_click": "btnRemoveCable_click"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblCableHint",
+                    "text": "Atalho: Delete",
+                    "color": "text_muted",
+                    "height": 28,
+                    "align": "top"
+                  }
+                ]
+              },
+              {
+                "class": "ScrollBox",
+                "name": "sbxDevice",
+                "align": "client",
+                "padding": 16,
+                "visible": false,
+                "children": [
+                  {
+                    "class": "Label",
+                    "name": "lblDeviceHeader",
+                    "text": "Dispositivo",
+                    "bold": true,
+                    "font_size": 18,
+                    "height": 32,
+                    "align": "top"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblDevName",
+                    "bold": true,
+                    "wrap": true,
+                    "height": 44,
+                    "align": "top"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblDevMeta",
+                    "color": "text_muted",
+                    "wrap": true,
+                    "height": 40,
+                    "align": "top"
+                  },
+                  {
+                    "class": "Layout",
+                    "name": "pnlPair",
+                    "height": 172,
+                    "align": "top",
+                    "margins": [0, 8, 0, 0],
+                    "children": [
+                      {
+                        "class": "Label",
+                        "name": "lblPairTitle",
+                        "bold": true,
+                        "height": 24,
+                        "align": "top"
+                      },
+                      {
+                        "class": "Edit",
+                        "name": "edPairName",
+                        "placeholder": "Nome do par (ex.: Discord)",
+                        "height": 36,
+                        "align": "top",
+                        "on_exit": "edPairName_exit"
+                      },
+                      {
+                        "class": "Label",
+                        "name": "lblPairHint",
+                        "text": "Nome que os programas veem: \"<nome> (audioroute)\", no alto-falante e no microfone do par.",
+                        "color": "text_muted",
+                        "wrap": true,
+                        "height": 48,
+                        "align": "top"
+                      },
+                      {
+                        "class": "Button",
+                        "name": "btnRemovePair",
+                        "text": "Remover par",
+                        "icon": "trash",
+                        "style": "danger",
+                        "height": 36,
+                        "align": "top",
+                        "on_click": "btnRemovePair_click"
+                      }
+                    ]
+                  },
+                  {
+                    "class": "Layout",
+                    "name": "pnlMode",
+                    "height": 128,
+                    "align": "top",
+                    "margins": [0, 12, 0, 0],
+                    "children": [
+                      {
+                        "class": "Label",
+                        "name": "lblModeCaption",
+                        "text": "Modo",
+                        "height": 24,
+                        "align": "top"
+                      },
+                      {
+                        "class": "SegmentedControl",
+                        "name": "segMode",
+                        "items": "Compartilhado;Exclusivo",
+                        "height": 36,
+                        "align": "top",
+                        "on_change": "segMode_change"
+                      },
+                      {
+                        "class": "Label",
+                        "name": "lblModeHint",
+                        "wrap": true,
+                        "height": 64,
+                        "align": "top",
+                        "margins": [0, 4, 0, 0]
+                      }
+                    ]
+                  },
+                  {
+                    "class": "Layout",
+                    "name": "pnlPeriod",
+                    "height": 112,
+                    "align": "top",
+                    "children": [
+                      {
+                        "class": "Label",
+                        "name": "lblPeriodCaption",
+                        "text": "Período",
+                        "height": 24,
+                        "align": "top"
+                      },
+                      {
+                        "class": "ComboBox",
+                        "name": "cbPeriod",
+                        "items": "Automático;1 ms;2 ms;2.67 ms;3 ms;4 ms;5 ms;8 ms;10 ms;20 ms",
+                        "item_index": 0,
+                        "height": 36,
+                        "align": "top",
+                        "on_change": "cbPeriod_change"
+                      },
+                      {
+                        "class": "Label",
+                        "name": "lblPeriodHint",
+                        "text": "Menor = menos latência, mas exige mais do driver. Se o som falhar, aumente.",
+                        "color": "text_muted",
+                        "wrap": true,
+                        "height": 44,
+                        "align": "top",
+                        "margins": [0, 4, 0, 0]
+                      }
+                    ]
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblRunning",
+                    "wrap": true,
+                    "height": 48,
+                    "align": "top",
+                    "margins": [0, 8, 0, 0]
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblDelayCaption",
+                    "text": "Atraso de sincronização",
+                    "height": 24,
+                    "align": "top",
+                    "margins": [0, 12, 0, 0]
+                  },
+                  {
+                    "class": "Layout",
+                    "name": "pnlDelay",
+                    "height": 36,
+                    "align": "top",
+                    "gap": 8,
+                    "children": [
+                      {
+                        "class": "NumberBox",
+                        "name": "nbDelay",
+                        "min": 0,
+                        "max": 5000,
+                        "increment": 1,
+                        "decimals": 0,
+                        "suffix": " ms",
+                        "width": 110,
+                        "align": "right",
+                        "on_change": "nbDelay_change"
+                      },
+                      {
+                        "class": "TrackBar",
+                        "name": "tbDelay",
+                        "min": 0,
+                        "max": 500,
+                        "frequency": 1,
+                        "align": "client",
+                        "on_change": "tbDelay_change"
+                      }
+                    ]
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblDelayHint",
+                    "color": "text_muted",
+                    "wrap": true,
+                    "height": 40,
+                    "align": "top"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblDescCaption",
+                    "text": "Descrição",
+                    "height": 24,
+                    "align": "top",
+                    "margins": [0, 12, 0, 0]
+                  },
+                  {
+                    "class": "Memo",
+                    "name": "mmDescription",
+                    "placeholder": "Ex.: microfone da mesa da sala",
+                    "wrap": true,
+                    "height": 80,
+                    "align": "top",
+                    "on_exit": "mmDescription_exit"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblDevId",
+                    "color": "text_muted",
+                    "font_size": 11,
+                    "trimming": "character",
+                    "height": 28,
+                    "align": "top",
+                    "margins": [0, 8, 0, 0]
+                  }
+                ]
+              },
+              {
+                "class": "ScrollBox",
+                "name": "sbxSync",
+                "align": "client",
+                "padding": 16,
+                "visible": false,
+                "children": [
+                  {
+                    "class": "Label",
+                    "name": "lblSyncHeader",
+                    "text": "Sincronizar pelo microfone",
+                    "bold": true,
+                    "font_size": 18,
+                    "height": 32,
+                    "align": "top"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblSyncIntro",
+                    "text": "Cada saída toca um som curto de teste, algumas vezes, e o microfone escuta. Com o tempo que o som leva para chegar, o atraso de cada saída é acertado para todas tocarem juntas. Ponha o microfone onde você ouve, com o volume das caixas normal e o ambiente em silêncio.",
+                    "color": "text_muted",
+                    "wrap": true,
+                    "height": 116,
+                    "align": "top"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblSyncMicCaption",
+                    "text": "Microfone",
+                    "height": 24,
+                    "align": "top",
+                    "margins": [0, 8, 0, 0]
+                  },
+                  {
+                    "class": "ComboBox",
+                    "name": "cbSyncMic",
+                    "height": 36,
+                    "align": "top"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblSyncOutputsCaption",
+                    "text": "Saídas",
+                    "height": 24,
+                    "align": "top",
+                    "margins": [0, 12, 0, 0]
+                  },
+                  {
+                    "class": "ListBox",
+                    "name": "lbSyncOutputs",
+                    "multi_select": true,
+                    "height": 140,
+                    "align": "top"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblSyncOutputsHint",
+                    "text": "Só aparecem as saídas com cabo ligado. Ctrl+clique escolhe mais de uma.",
+                    "color": "text_muted",
+                    "wrap": true,
+                    "height": 40,
+                    "align": "top",
+                    "margins": [0, 4, 0, 0]
+                  },
+                  {
+                    "class": "Layout",
+                    "name": "pnlSyncButtons",
+                    "height": 36,
+                    "align": "top",
+                    "gap": 8,
+                    "margins": [0, 8, 0, 0],
+                    "children": [
+                      {
+                        "class": "Button",
+                        "name": "btnSyncStart",
+                        "text": "Medir",
+                        "icon": "play",
+                        "width": 120,
+                        "align": "left",
+                        "on_click": "btnSyncStart_click"
+                      },
+                      {
+                        "class": "Button",
+                        "name": "btnSyncStop",
+                        "text": "Parar",
+                        "icon": "stop",
+                        "style": "outline",
+                        "width": 110,
+                        "align": "left",
+                        "enabled": false,
+                        "on_click": "btnSyncStop_click"
+                      }
+                    ]
+                  },
+                  {
+                    "class": "ProgressBar",
+                    "name": "pbSync",
+                    "height": 8,
+                    "align": "top",
+                    "margins": [0, 12, 0, 0],
+                    "visible": false
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblSyncStatus",
+                    "wrap": true,
+                    "height": 44,
+                    "align": "top",
+                    "margins": [0, 8, 0, 0]
+                  },
+                  {
+                    "class": "ListView",
+                    "name": "lvSyncResults",
+                    "height": 220,
+                    "align": "top",
+                    "visible": false
+                  },
+                  {
+                    "class": "Layout",
+                    "name": "pnlSyncApply",
+                    "height": 36,
+                    "align": "top",
+                    "gap": 8,
+                    "margins": [0, 8, 0, 0],
+                    "visible": false,
+                    "children": [
+                      {
+                        "class": "Button",
+                        "name": "btnSyncApply",
+                        "text": "Aplicar atrasos",
+                        "icon": "check",
+                        "width": 160,
+                        "align": "left",
+                        "on_click": "btnSyncApply_click"
+                      }
+                    ]
+                  },
+                  {
+                    "class": "Button",
+                    "name": "btnSyncClose",
+                    "text": "Fechar",
+                    "style": "outline",
+                    "height": 36,
+                    "align": "top",
+                    "margins": [0, 16, 0, 0],
+                    "on_click": "btnSyncClose_click"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "NodeGraph",
+            "name": "ngRoutes",
+            "align": "client",
+            "on_node_click": "ngRoutes_node_click",
+            "on_node_moved": "ngRoutes_node_moved",
+            "on_cable_click": "ngRoutes_cable_click",
+            "on_cable_delete": "ngRoutes_cable_delete",
+            "on_connect": "ngRoutes_connect",
+            "on_pane_click": "ngRoutes_pane_click"
+          }
+        ]
+      },
+      {
+        "class": "Layout",
+        "name": "pnlParticipant",
+        "align": "client",
+        "padding": [32, 24],
+        "visible": false,
+        "children": [
+          {
+            "class": "Layout",
+            "name": "pnlPartHeader",
+            "height": 48,
+            "align": "top",
+            "children": [
+              {
+                "class": "Label",
+                "name": "lblPartTitle",
+                "text": "Participante",
+                "bold": true,
+                "font_size": 24,
+                "width": 190,
+                "align": "left"
+              },
+              {
+                "class": "Button",
+                "name": "btnPartSwitchRole",
+                "text": "Trocar papel",
+                "icon": "swap",
+                "style": "outline",
+                "hint": "Voltar para a tela inicial",
+                "width": 140,
+                "align": "right",
+                "on_click": "btnPartSwitchRole_click"
+              },
+              {
+                "class": "Label",
+                "name": "lblPartStatus",
+                "trimming": "character",
+                "margins": [16, 0, 16, 0],
+                "align": "client"
+              }
+            ]
+          },
+          {
+            "class": "Label",
+            "name": "lblAddressCaption",
+            "text": "Controlador principal",
+            "height": 28,
+            "align": "top",
+            "margins": [0, 16, 0, 0]
+          },
+          {
+            "class": "Layout",
+            "name": "pnlAddress",
+            "width": 640,
+            "height": 36,
+            "align": "top",
+            "gap": 8,
+            "children": [
+              {
+                "class": "Button",
+                "name": "btnAuto",
+                "text": "Automático",
+                "style": "outline",
+                "width": 120,
+                "align": "right",
+                "on_click": "btnAuto_click"
+              },
+              {
+                "class": "Button",
+                "name": "btnConnect",
+                "text": "Conectar",
+                "width": 110,
+                "align": "right",
+                "on_click": "btnConnect_click"
+              },
+              {
+                "class": "Edit",
+                "name": "edAddress",
+                "placeholder": "Automático (procura na rede)",
+                "spellcheck": false,
+                "align": "client",
+                "on_key_down": "edAddress_key_down"
+              }
+            ]
+          },
+          {
+            "class": "Label",
+            "name": "lblAddressHint",
+            "text": "Se ele não aparecer sozinho (algumas redes bloqueiam a busca automática), digite o endereço que aparece no topo da tela do controlador, como 192.168.0.10.",
+            "color": "text_muted",
+            "wrap": true,
+            "height": 44,
+            "align": "top",
+            "margins": [0, 6, 0, 0]
+          },
+          {
+            "class": "Label",
+            "name": "lblNetError",
+            "color": "warning",
+            "wrap": true,
+            "height": 24,
+            "align": "top"
+          },
+          {
+            "class": "Label",
+            "name": "lblPartNote",
+            "text": "Estes dispositivos aparecem no canvas do controlador principal, que decide o que liga em quê. As barras mostram o som que passa em cada um agora, venha de qualquer programa.",
+            "color": "text_muted",
+            "wrap": true,
+            "height": 48,
+            "align": "top",
+            "margins": [0, 12, 0, 8]
+          },
+          {
+            "class": "VirtualList",
+            "name": "lstDevices",
+            "item_height": 44,
+            "selection": "none",
+            "scroll_bar": "auto",
+            "align": "client",
+            "on_bind": "lstDevices_bind",
+            "children": [
+              {
+                "class": "Layout",
+                "name": "pnlSectionRow",
+                "height": 44,
+                "padding": [0, 12, 0, 0],
+                "children": [
+                  {
+                    "class": "Icon",
+                    "name": "icnSection",
+                    "width": 22,
+                    "align": "left",
+                    "margins": [0, 6, 8, 6]
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblSection",
+                    "bold": true,
+                    "font_size": 16,
+                    "align": "client"
+                  }
+                ]
+              },
+              {
+                "class": "Layout",
+                "name": "pnlDeviceRow",
+                "height": 44,
+                "children": [
+                  {
+                    "class": "Label",
+                    "name": "lblDeviceName",
+                    "trimming": "character",
+                    "width": 380,
+                    "align": "left"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblDeviceDefault",
+                    "text": "padrão",
+                    "color": "text_muted",
+                    "font_size": 12,
+                    "width": 60,
+                    "align": "left"
+                  },
+                  {
+                    "class": "LevelMeter",
+                    "name": "lmDevice",
+                    "smoothing": 90,
+                    "align": "client",
+                    "margins": [12, 17, 0, 17]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "class": "Snackbar",
+        "name": "sbMessage",
+        "text": "",
+        "action": "",
+        "timeout": 6000,
+        "left": 16,
+        "top": 736,
+        "width": 640,
+        "height": 48,
+        "anchors": ["left", "bottom"]
+      }
+    ]
+  }
+}

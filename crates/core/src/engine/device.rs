@@ -6,12 +6,14 @@
 //! que sai da lista volta por outra fila para ser liberado lá.
 
 use std::sync::Arc;
-use std::sync::atomic::{AtomicU32, AtomicU64, Ordering::Relaxed};
+use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering::Relaxed};
 use std::time::Instant;
 
 use rtrb::{Consumer, Producer, RingBuffer};
 
+use super::probe;
 use super::route::{CaptureEnd, End, RenderEnd};
+use crate::audio::CHANNELS;
 
 /// Máximo de cabos por dispositivo (a lista é pré-alocada com esse tamanho).
 pub(crate) const MAX_ROUTES: usize = 64;
@@ -45,6 +47,10 @@ pub(crate) struct DeviceShared {
     pub gap_min_ns: AtomicU64,
     pub gap_max_ns: AtomicU64,
     pub peak_bits: AtomicU32,
+    /// Saída: a thread de controle pede o sinal de teste ([`probe`]); a de áudio começa a tocá-lo
+    /// no próximo bloco e grava em `probe_ns` o instante desse bloco.
+    pub probe_pending: AtomicBool,
+    pub probe_ns: AtomicU64,
 }
 
 /// Lado da thread de áudio.
@@ -55,6 +61,8 @@ pub(crate) struct Processor<E> {
     shared: Arc<DeviceShared>,
     epoch: Instant,
     last_ns: u64,
+    /// Posição no sinal de teste que está tocando; `None`: nenhum.
+    probe_pos: Option<usize>,
 }
 
 pub(crate) fn channel<E>(shared: Arc<DeviceShared>, epoch: Instant) -> (Control<E>, Processor<E>) {
@@ -69,6 +77,7 @@ pub(crate) fn channel<E>(shared: Arc<DeviceShared>, epoch: Instant) -> (Control<
             shared,
             epoch,
             last_ns: 0,
+            probe_pos: None,
         },
     )
 }
@@ -142,9 +151,26 @@ impl Processor<RenderEnd> {
         for end in &mut self.ends {
             end.mix_into(out, now);
         }
+        self.mix_probe(out, now);
         for s in out.iter_mut() {
             *s = s.clamp(-1.0, 1.0);
         }
         self.end(now, out);
+    }
+
+    /// Soma o sinal de teste, se pedido. Ele já foi criado pela thread de controle (sem alocar aqui).
+    fn mix_probe(&mut self, out: &mut [f32], now: u64) {
+        if self.probe_pos.is_none() && self.shared.probe_pending.swap(false, Relaxed) {
+            self.probe_pos = Some(0);
+            self.shared.probe_ns.store(now, Relaxed);
+        }
+        let Some(mut pos) = self.probe_pos else { return };
+        let signal = probe::signal();
+        for frame in out.chunks_exact_mut(CHANNELS) {
+            let Some(&v) = signal.get(pos) else { break };
+            frame.iter_mut().for_each(|s| *s += v);
+            pos += 1;
+        }
+        self.probe_pos = (pos < signal.len()).then_some(pos);
     }
 }

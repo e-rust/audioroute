@@ -1,4 +1,4 @@
-<img src="app/host/icon/icon-256.png" width="96" alt="">
+<img src="assets/images/icon.png" width="96" alt="">
 
 # audioroute
 
@@ -14,19 +14,20 @@ entre computadores da mesma rede.
   dispositivo.
 - **Compensação de drift**: cada cabo acompanha a diferença de relógio entre os dois dispositivos e
   reamostra, sem estalos nem atraso crescente.
-- **Atraso por dispositivo** para alinhar caixas em lugares diferentes.
+- **Atraso por dispositivo** para alinhar caixas em lugares diferentes, à mão ou pelo
+  **sincronismo automático**: cada saída toca um som curto de teste, um microfone escuta, e os atrasos
+  são acertados para todas tocarem juntas (a rede até um participante entra na medida).
 - **Som do Windows**: um cabo fixo leva o som de todos os programas à saída que você escolher (troca
   a saída padrão do sistema).
 - **Rede local**: o computador "participante" é encontrado sozinho, e os dispositivos dele aparecem
   no canvas do "controlador principal".
-- **Um arquivo só**: `audioroute.exe` (~1 MB), sem instalador. Fechar a janela deixa o app na
-  bandeja, com o áudio rodando.
+- **Um arquivo só**: `audioroute.exe`, sem instalador. Fechar a janela deixa o app na bandeja,
+  com o áudio rodando.
+- **Interface nativa** feita com o Aylis (Direct2D), sem navegador embutido.
 
 ## Requisitos
 
 - Windows 10 ou 11 (64 bits)
-- [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) (já
-  vem no Windows 11 e na maioria dos Windows 10)
 
 ## Uso
 
@@ -34,6 +35,8 @@ entre computadores da mesma rede.
 2. Escolha **Controlador principal**.
 3. Arraste do conector à direita de uma entrada 🎤 até o conector à esquerda de uma saída 🔊.
 4. Clique num cabo para ajustar o volume, ou num dispositivo para escolher modo, período e atraso.
+5. Para alinhar várias caixas, ligue os cabos, clique em **Sincronizar**, escolha o microfone (no
+   lugar de onde você ouve) e as saídas, e clique em **Medir**. Confira e clique em **Aplicar atrasos**.
 
 ### Em rede
 
@@ -50,37 +53,38 @@ Portas usadas: UDP 47800 (descoberta), TCP 47801 (controle) e UDP dinâmica (áu
 
 ## Compilar
 
-Precisa do [Rust](https://rustup.rs) (alvo MSVC) e do Windows SDK (o `rc.exe`, para o ícone).
+O audioroute é um projeto do Aylis (`audioroute.aylisproj`):
+a tela fica em `forms/` (desenhada na IDE do Aylis), as imagens em `assets/` e o código do app em
+`rust/`. Precisa do [Rust](https://rustup.rs) (alvo MSVC) e do Aylis nesta máquina.
 
-```bat
-build.bat
-```
+- Na IDE do Aylis: abra o `audioroute.aylisproj` e use **Compilar** ou **Executar**.
+- Pela linha de comando:
 
-Gera `release\audioroute.exe`. A interface (`app\ui`) é HTML, CSS e JS puros,
-embutidos no exe; não há build web.
+  ```bat
+  aylis-tool build audioroute.aylisproj --release
+  ```
 
-Para editar a interface sem recompilar, abra o exe com a pasta dela; F5 recarrega e o DevTools fica
-liberado:
+Gera `release\audioroute.exe`, com os forms e as imagens embutidos. A IDE mantém a junção
+`.aylis\sdk` até o Aylis desta máquina (fora do git) e o código gerado dos forms em
+`rust\generated\` (não edite: o seu código fica em `rust\src\`).
 
-```bat
-set AUDIOROUTE_UI_DIR=%CD%\app\ui
-target\debug\audioroute.exe
-```
-
-Testes: `cargo test --workspace`.
+Testes do motor: `cargo test --workspace` na raiz.
 
 ## Estrutura
 
 ```
-crates/core      tipos, identidade, config e motor (rotas, mix, drift, reamostrador)
-crates/wasapi    backend Windows (WASAPI)
-crates/control   fachada usada pela interface
-crates/net       rede: descoberta, controle por TCP, áudio por UDP
-crates/cli       audioroute-cli: --list, --probe, --measure, rodar um config.json
-app/host         janela Win32 + WebView2, bandeja e ponte com a interface
-app/ui           interface (canvas)
-crates/virtual   alto-falante e microfone virtuais no canvas (fala com o driver)
-driver/          alto-falante e microfone virtuais (driver de kernel, em desenvolvimento)
+audioroute.aylisproj  o projeto do Aylis (forms, tema, ícone, publicação)
+forms/main.json       a tela: escolha do papel, canvas do controlador, painéis, participante
+assets/images         o ícone do app (PNG e o SVG de origem)
+rust/src              o app: handlers do form, controlador, participante, monitor e backend
+rust/generated        o que a IDE gera a partir dos forms (acesso tipado e registro)
+crates/core           tipos, identidade, config e motor (rotas, mix, drift, reamostrador)
+crates/wasapi         backend Windows (WASAPI)
+crates/control        fachada usada pela interface
+crates/net            rede: descoberta, controle por TCP, áudio por UDP
+crates/virtual        alto-falante e microfone virtuais no canvas (fala com o driver)
+crates/cli            audioroute-cli: --list, --probe, --measure, rodar um config.json
+driver/               alto-falante e microfone virtuais (driver de kernel, em desenvolvimento)
 ```
 
 O [PLANO.md](PLANO.md) tem as decisões do projeto e as próximas etapas.

@@ -303,3 +303,31 @@ mod rand_like {
         }
     }
 }
+
+#[test]
+fn probe_plays_the_test_signal_once_on_top_of_the_mix() {
+    let (mut e, fake) = engine();
+    assert!(!e.probe(SPEAKER), "sem cabo a saída não está aberta");
+    e.connect(MIC_A, SPEAKER, 1.0, false).unwrap();
+    assert!(e.probe_started(SPEAKER).is_none());
+    assert!(e.probe(SPEAKER));
+    let signal = probe::signal();
+    let mut played = Vec::new();
+    while played.len() < signal.len() + PERIOD as usize {
+        let out = fake.play(SPEAKER);
+        played.extend(out.chunks_exact(CHANNELS).map(|f| f[0]));
+    }
+    assert!(e.probe_started(SPEAKER).is_some());
+    assert_eq!(&played[..signal.len()], signal);
+    assert!(played[signal.len()..].iter().all(|&s| s == 0.0), "toca uma vez só");
+}
+
+#[test]
+fn base_latency_leaves_out_the_sync_delays() {
+    let (mut e, _fake) = engine();
+    e.connect(MIC_A, SPEAKER, 1.0, false).unwrap();
+    let base = e.route_base_latency(MIC_A, SPEAKER).unwrap();
+    e.set_device_delay(SPEAKER, 20).unwrap();
+    e.set_device_delay(MIC_A, 5).unwrap();
+    assert_eq!(e.route_base_latency(MIC_A, SPEAKER).unwrap(), base);
+}

@@ -7,6 +7,7 @@
 
 mod device;
 mod drift;
+pub mod probe;
 pub mod resample;
 mod route;
 
@@ -268,6 +269,32 @@ impl Engine {
             })
             .collect();
         (devices, routes)
+    }
+
+    /// Toca o sinal de teste ([`probe::signal`]) na saída `id`, por cima do que ela estiver
+    /// tocando. `false` se ela não estiver aberta (sem cabos).
+    pub fn probe(&mut self, id: Uuid) -> bool {
+        let Some(d) = self.devices.get(&id).filter(|d| d.kind == DeviceKind::Output) else { return false };
+        probe::signal(); // cria o sinal aqui, fora da thread de áudio
+        d.shared.probe_ns.store(0, Relaxed);
+        d.shared.probe_pending.store(true, Relaxed);
+        true
+    }
+
+    /// Quando a saída `id` começou a tocar o último sinal de teste: o instante do callback que
+    /// entregou a primeira amostra dele. `None` enquanto ela não tiver começado.
+    pub fn probe_started(&self, id: Uuid) -> Option<Instant> {
+        let ns = self.devices.get(&id)?.shared.probe_ns.load(Relaxed);
+        (ns != 0).then(|| self.epoch + Duration::from_nanos(ns))
+    }
+
+    /// O nível alvo (buffer) do cabo sem os atrasos de sincronização dos dois lados: a parte da
+    /// latência que o cabo põe entre a entrada e a saída.
+    pub fn route_base_latency(&self, from: Uuid, to: Uuid) -> Option<Duration> {
+        let r = self.routes.get(&(from, to))?;
+        let delays = self.delays.get(&from).unwrap_or(&0) + self.delays.get(&to).unwrap_or(&0);
+        let frames = r.target.load(Relaxed).saturating_sub(delays * SAMPLE_RATE / 1000);
+        Some(frames_to_duration(frames))
     }
 
     /// Latência estimada de um cabo: buffer da entrada + nível alvo do ring

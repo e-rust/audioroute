@@ -1,6 +1,9 @@
 [workspace]
 resolver = "3"
-members = ["crates/core", "crates/wasapi", "crates/control", "crates/net", "crates/virtual", "crates/cli", "app/host"]
+# O motor de áudio. O app (a tela, no Aylis) é o projeto `audioroute.aylisproj`, com o código
+# em `rust/`: um workspace próprio, porque o Aylis entra pela junção `.aylis/sdk`.
+members = ["crates/core", "crates/wasapi", "crates/control", "crates/net", "crates/virtual", "crates/cli"]
+exclude = ["rust", ".aylis"]
 
 [workspace.package]
 version = "0.1.0"

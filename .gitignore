@@ -1,6 +1,15 @@
-# Compilação do Rust e o exe gerado (vai para os Releases do GitHub)
+# Compilação do Rust (o Aylis compila numa pasta só da máquina; estas valem para o cargo direto)
 target/
+rust/target/
+
+# O exe compilado (o `output` do projeto; vai para os Releases do GitHub) e o que o publish gera
 release/
+dist/
+
+# Estado local da IDE do Aylis (a junção do SDK, marcadores, abas abertas). O ícone do Windows
+# com todos os tamanhos (o aylis-build embute no exe) fica no git.
+.aylis/*
+!.aylis/app-icon.ico
 
 # Configurações locais do Claude Code
 .claude/

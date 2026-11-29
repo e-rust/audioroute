@@ -1,14 +1,14 @@
 //! Fachada do audioroute: tudo o que uma interface pode pedir (listar
 //! dispositivos, ligar e desligar cabos, ajustar ganho, modo, período...).
 //!
-//! Hoje quem chama é o app Tauri; na etapa de rede, o mesmo serviço será
-//! exposto por HTTP/WebSocket. Toda alteração vai para o motor e é gravada no
-//! config.json na hora.
+//! Quem chama é o app (`rust/`, a tela no Aylis). Toda alteração vai para o
+//! motor e é gravada no config.json na hora.
 
 mod types;
 
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
+use std::time::Instant;
 
 use audioroute_core::audio::SAMPLE_RATE;
 use audioroute_core::config::{self, Config, ConfigError, MAX_DELAY_MS, MAX_GAIN, MAX_PERIOD_MS, MIN_PERIOD_MS};
@@ -241,6 +241,37 @@ impl<B: Backend> Service<B> {
                 resyncs: r.resyncs,
             })
             .collect()
+    }
+
+    // ------------------------------------------------- sinal de teste
+
+    /// Toca o sinal de teste ([`audioroute_core::engine::probe`]) na saída `id`, por cima do
+    /// que estiver tocando. Ela precisa estar aberta (com um cabo ligado).
+    pub fn probe(&mut self, id: &str) -> Result<()> {
+        if self.engine.probe(parse(id)?) {
+            Ok(())
+        } else {
+            Err(ControlError("a saída não está tocando: ligue um cabo até ela".into()))
+        }
+    }
+
+    /// Quando a saída começou a tocar o último sinal de teste.
+    pub fn probe_started(&self, id: &str) -> Option<Instant> {
+        self.engine.probe_started(parse(id).ok()?)
+    }
+
+    /// A latência que os cabos ligados põem antes da saída `id` (média entre eles, sem os
+    /// atrasos de sincronização), em ms. `None` sem cabo ligado.
+    pub fn output_cable_latency_ms(&self, id: &str) -> Option<f64> {
+        let to = parse(id).ok()?;
+        let ms: Vec<f64> = self
+            .active
+            .iter()
+            .filter(|(_, t)| *t == to)
+            .filter_map(|(from, to)| self.engine.route_base_latency(*from, *to))
+            .map(|d| d.as_secs_f64() * 1000.0)
+            .collect();
+        (!ms.is_empty()).then(|| ms.iter().sum::<f64>() / ms.len() as f64)
     }
 
     // ---------------------------------------------------------- alterações
