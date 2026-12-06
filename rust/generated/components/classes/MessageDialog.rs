@@ -73,6 +73,18 @@ impl MessageDialog {
     pub fn set_required(self, ui: &mut Ui, value: bool) {
         handles::write(ui, self.id, "required", value)
     }
+    pub fn captions(self, ui: &Ui) -> Vec<String> {
+        handles::read_list(ui, self.id, "captions")
+    }
+    pub fn set_captions(self, ui: &mut Ui, value: &[impl AsRef<str>]) {
+        handles::write(ui, self.id, "captions", handles::list_value(value))
+    }
+    pub fn show_icon(self, ui: &Ui) -> bool {
+        handles::read(ui, self.id, "show_icon").and_then(|v| v.to_bool().ok()).unwrap_or_default()
+    }
+    pub fn set_show_icon(self, ui: &mut Ui, value: bool) {
+        handles::write(ui, self.id, "show_icon", value)
+    }
     pub fn on_close(self, ui: &Ui) -> String {
         handles::text(ui, handles::read(ui, self.id, "on_close"))
     }
